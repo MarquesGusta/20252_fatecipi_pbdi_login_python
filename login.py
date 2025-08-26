@@ -10,7 +10,7 @@ def existe(usuario):
     with psycopg.connect(
         host='localhost',
         port=5432,
-        dbname='20252_fatecpip__pbdi_gustavo_marques',
+        dbname='20252_fatecipi_pbdi_gustavo_marques',
         user='postgres',
         password='123456'
     ) as conexao:
