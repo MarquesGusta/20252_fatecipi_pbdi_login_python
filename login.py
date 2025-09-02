@@ -52,6 +52,11 @@ def menu():
         elif op == 2:
             usuario = None
             print("Logoff feito com sucesso")
+        elif op == 3:
+            login = input("Digite o login do novo usuário\n")
+            senha = input("Digite a senha do novo usuário\n")
+            novo_usuario = Usuario(login, senha)
+            adicionar(novo_usuario)
         op = int(input(texto))
     else:
         print("Até mais")
