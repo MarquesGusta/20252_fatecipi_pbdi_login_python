@@ -21,6 +21,19 @@ def existe(usuario):
             )
             result = cursor.fetchone()
             return result != None
+
+def existe (usuario):
+    with psycopg.connect(
+        host="localhost",
+        port=5432,
+        dbname="20221_pessoal_db_login",
+        user="postgres",
+        password="postgres"
+    ) as conexao:
+        with conexao.cursor() as cursor:
+            cursor.execute('INSERT INTO tb_usuario(login, senha) VALUES (%s, %s)', (f'{usuario.login}', f'{usuario.senha}'))
+            result = cursor.fetchone()
+            return result != None
         
 def menu():
     texto = '0-Sair\n1-Login\n2-Logoff\n'
