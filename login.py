@@ -22,13 +22,13 @@ def existe(usuario):
             result = cursor.fetchone()
             return result != None
 
-def existe (usuario):
+def adicionar(usuario):
     with psycopg.connect(
         host="localhost",
         port=5432,
-        dbname="20221_pessoal_db_login",
+        dbname="20252_fatecipi_pbdi_gustavo_marques",
         user="postgres",
-        password="postgres"
+        password="123456"
     ) as conexao:
         with conexao.cursor() as cursor:
             cursor.execute('INSERT INTO tb_usuario(login, senha) VALUES (%s, %s)', (f'{usuario.login}', f'{usuario.senha}'))
